@@ -1,0 +1,69 @@
+
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+// Function to determine the number of real roots
+int countRoots(double a, double b, double c)
+{
+    double discriminant = (b * b) - (4 * a * c);
+
+    if (discriminant > 0)
+    {
+        return 2;
+    }
+    else if (discriminant == 0)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int main()
+{
+    // Arrays storing coefficients for three equations
+    double a[3] = {1, 1, 1};
+    double b[3] = {-3, 2, 0};
+    double c[3] = {2, 1, 4};
+
+    // Loop through each equation
+    for (int i = 0; i < 3; i++)
+    {
+        int roots = countRoots(a[i], b[i], c[i]);
+
+        cout << "Equation " << i + 1 << ": "
+             << a[i] << "x^2 + "
+             << b[i] << "x + "
+             << c[i] << " = 0 -> "
+             << roots << " real root(s)" << endl;
+
+        // Calculate actual roots (extra credit)
+        double discriminant = (b[i] * b[i]) - (4 * a[i] * c[i]);
+
+        if (discriminant > 0)
+        {
+            double root1 = (-b[i] + sqrt(discriminant)) / (2 * a[i]);
+            double root2 = (-b[i] - sqrt(discriminant)) / (2 * a[i]);
+
+            cout << "  Root 1: " << root1 << endl;
+            cout << "  Root 2: " << root2 << endl;
+        }
+        else if (discriminant == 0)
+        {
+            double root = -b[i] / (2 * a[i]);
+
+            cout << "  Root: " << root << endl;
+        }
+        else
+        {
+            cout << "  No real roots." << endl;
+        }
+
+        cout << endl;
+    }
+
+    return 0;
+}
