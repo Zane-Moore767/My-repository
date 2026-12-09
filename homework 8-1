@@ -1,0 +1,31 @@
+
+#include <iostream>
+using namespace std;
+
+// Function prototype
+double product(double num1, double num2);
+
+int main()
+{
+    double num1, num2;
+
+    // Repeat 5 times
+    for (int i = 0; i < 5; i++)
+    {
+        cout << "Enter two numbers: ";
+        cin >> num1 >> num2;
+
+        // Call the function
+        double answer = product(num1, num2);
+
+        cout << "The product is " << answer << endl;
+    }
+
+    return 0;
+}
+
+// Function definition
+double product(double num1, double num2)
+{
+    return num1 * num2;
+}
