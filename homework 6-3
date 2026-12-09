@@ -1,0 +1,35 @@
+#include <iostream>
+#include <string>
+#include <fstream>
+using namespace std;
+int main()
+{
+ string password;
+ string guess;
+ int attempts = 0;
+ cout << "Enter a 5 character password: ";
+ cin >> password;
+ ofstream outputFile("attempts.txt");
+ while (guess != password && attempts < 3)
+ {
+ cout << "Attempt " << attempts + 1
+ << ", enter password: ";
+ cin >> guess;
+ attempts++;
+ if (guess != password)
+ {
+ cout << "Incorrect." << endl;
+ outputFile << guess << endl;
+ }
+ }
+ if (guess == password)
+ {
+ cout << "Correct! Password guessed." << endl;
+ }
+ else
+ {
+ cout << "You have used all 3 attempts." << endl;
+ }
+ outputFile.close();
+ return 0;
+}
