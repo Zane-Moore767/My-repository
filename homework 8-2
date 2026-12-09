@@ -1,0 +1,33 @@
+
+#include <iostream>
+using namespace std;
+
+// Constant for pi
+const double PI = 3.14159;
+
+// Function prototype
+double cylinderVolume(double radius, double height);
+
+int main()
+{
+    double radius, height;
+
+    cout << "Enter the radius: ";
+    cin >> radius;
+
+    cout << "Enter the height: ";
+    cin >> height;
+
+    // Call the function
+    double volume = cylinderVolume(radius, height);
+
+    cout << "The volume is " << volume << endl;
+
+    return 0;
+}
+
+// Function definition
+double cylinderVolume(double radius, double height)
+{
+    return PI * radius * radius * height;
+}
