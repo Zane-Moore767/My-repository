@@ -1,0 +1,35 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Function prototype
+string checkPassphrase(string attempt);
+
+int main()
+{
+    string attempt;
+
+    cout << "Enter the passphrase: ";
+    getline(cin, attempt);
+
+    // Call the function and print the result
+    cout << checkPassphrase(attempt) << endl;
+
+    return 0;
+}
+
+// Function definition
+string checkPassphrase(string attempt)
+{
+    string secretPassphrase = "purple circuits hum";
+
+    if (attempt == secretPassphrase)
+    {
+        return "correct";
+    }
+    else
+    {
+        return "incorrect";
+    }
+}
