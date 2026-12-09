@@ -1,0 +1,27 @@
+#include <iostream>
+using namespace std;
+int main()
+{
+ int num1, num2;
+ int answer;
+ int correct = 0;
+ for (int i = 0; i < 5; i++)
+ {
+ cout << "Enter 2 numbers: ";
+ cin >> num1 >> num2;
+ cout << "What is " << num1 << "*" << num2 << "?" << endl;
+ cin >> answer;
+ if (answer == num1 * num2)
+ {
+ cout << "Correct!" << endl;
+ correct++;
+ }
+ else
+ {
+ cout << "Sorry :( Try again" << endl;
+ }
+ }
+ cout << "You answered correctly " << correct
+ << " out of 5 times." << endl;
+ return 0;
+}
