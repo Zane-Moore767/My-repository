@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+int main()
+{
+ int secretNumber;
+ int guess;
+ int counter = 0;
+ cout << "Enter the secret number (1-10): ";
+ cin >> secretNumber;
+ cout << "Guess the number: ";
+ cin >> guess;
+ counter++;
+ while (guess != secretNumber)
+ {
+ cout << "Guess the number: ";
+ cin >> guess;
+ counter++;
+ }
+ cout << "You got it in " << counter << " guesses!" << endl;
+ return 0;
+}
